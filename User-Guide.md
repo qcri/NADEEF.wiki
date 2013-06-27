@@ -3,7 +3,8 @@
 ### Code structure
 
 The NADEEF release has the code structure described as below:
-'''json
+
+```
 	- .                     - NADEEF root directory
 	|- console              - source code for the NADEEF console
 	|- core                 - source code for the NADEEF core
@@ -19,7 +20,7 @@ The NADEEF release has the code structure described as below:
 	|- nadeef.bat           - start script for windows
 	|- nadeef.sh            - start script for mac and *nix
 	|- nadeef.conf          - NADEEF configuration file
-'''
+```
 
 ## Build NADEEF from scratch
 
@@ -33,9 +34,9 @@ To be able to run and compile NADEEF user needs to have the following software i
 ### Compile
 
 The build script is in the root folder named +build.xml+, to do a full compile user can use the command
-'''
+```
     ant all
-'''
+```
 
 There are also other commands available and user can find the details in the +build.xml+ file.
 
@@ -43,8 +44,7 @@ There are also other commands available and user can find the details in the +bu
 
 The configuration is NADEEF is based on the configuration file +nadeef.conf+. A sample of configuration file is shown below
 
-'''json
-
+```json
 {
     "database" : {
         "url" : "localhost/unittest",
@@ -62,19 +62,18 @@ The configuration is NADEEF is based on the configuration file +nadeef.conf+. A 
         "cfd" : "qa.qcri.nadeef.ruleext.CFDRuleBuilder"
     }
 }
-
-'''
+```
 
 The configuration file tells the following information of your NADEEF system.
 * database: The place where NADEEF metadata is stored (e.g. violation).
-** url: dataabse url
-** username: user name
-** password: password
-** type: the type of the database, e.g. Postgres (currently only Postgres is supported).
+    + url: dataabse url
+    + username: user name
+    + password: password
+    + type: the type of the database, e.g. Postgres (currently only Postgres is supported).
 
 * general
-** maxIterationNumber: set the maximum detection iteration number.
+    + maxIterationNumber: set the maximum detection iteration number.
 
 * ruleext
-** fd: plugin for FD rule implementation.
-** cfd: plugin for CFD rule implementation.
+    + fd: plugin for FD rule implementation.
+    + cfd: plugin for CFD rule implementation.
