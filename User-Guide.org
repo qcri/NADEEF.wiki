@@ -1,0 +1,23 @@
+## Setup
+
+### Code structure
+The NADEEF release has the code structure described as below:
+*
+	- .                     - NADEEF root directory
+	|- console              - source code for the NADEEF console
+	|- core                 - source code for the NADEEF core
+	    |- datamodel        - datamodel in the core, it contains the entities used in NADEEF e.g. cell, tuple
+	    |- exception        - exception defined in NADEEF
+	    |- pipeline         - NADEEF pipeline/operator implementation
+	    |- util             - utility code for NADEEF core
+	|- ruleext              - extension for abstract rule, currently it has FD and CFD implementation
+	|- test                 - NADEEF test code
+	|- tools                - common utility code for NADEEF
+	|- vendors              - 3rd party libraries (e.g. JUnit, postgres JDBC driver)
+	|- out                  - output directory (also the default location of nadeef.jar)
+	|- nadeef.bat           - start script for windows
+	|- nadeef.sh            - start script for mac and *nix
+	|- nadeef.conf          - NADEEF configuration file
+*
+
+### Build NADEEF from scratch
