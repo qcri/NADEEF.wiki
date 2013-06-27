@@ -3,25 +3,25 @@
 ### Code structure
 
 The NADEEF release has the code structure described as below:
-'''
-- .                     - NADEEF root directory
-|- console              - source code for the NADEEF console
-|- core                 - source code for the NADEEF core
-    |- datamodel        - datamodel in the core, it contains the entities used in NADEEF e.g. cell, tuple
-    |- exception        - exception defined in NADEEF
-    |- pipeline         - NADEEF pipeline/operator implementation
-    |- util             - utility code for NADEEF core
-|- ruleext              - extension for abstract rule, currently it has FD and CFD implementation
-|- test                 - NADEEF test code
-|- tools                - common utility code for NADEEF
-|- vendors              - 3rd party libraries (e.g. JUnit, postgres JDBC driver)
-|- out                  - output directory (also the default location of nadeef.jar)
-|- nadeef.bat           - start script for windows
-|- nadeef.sh            - start script for mac and *nix
-|- nadeef.conf          - NADEEF configuration file
+'''json
+	- .                     - NADEEF root directory
+	|- console              - source code for the NADEEF console
+	|- core                 - source code for the NADEEF core
+	    |- datamodel        - datamodel in the core, it contains the entities used in NADEEF e.g. cell, tuple
+	    |- exception        - exception defined in NADEEF
+	    |- pipeline         - NADEEF pipeline/operator implementation
+	    |- util             - utility code for NADEEF core
+	|- ruleext              - extension for abstract rule, currently it has FD and CFD implementation
+	|- test                 - NADEEF test code
+	|- tools                - common utility code for NADEEF
+	|- vendors              - 3rd party libraries (e.g. JUnit, postgres JDBC driver)
+	|- out                  - output directory (also the default location of nadeef.jar)
+	|- nadeef.bat           - start script for windows
+	|- nadeef.sh            - start script for mac and *nix
+	|- nadeef.conf          - NADEEF configuration file
 '''
 
-## 1.3 Build NADEEF from scratch
+## Build NADEEF from scratch
 
 ### Prerequisite
 
@@ -33,17 +33,18 @@ To be able to run and compile NADEEF user needs to have the following software i
 ### Compile
 
 The build script is in the root folder named +build.xml+, to do a full compile user can use the command
-<pre>
-ant all
-</pre>
+'''
+    ant all
+'''
 
 There are also other commands available and user can find the details in the +build.xml+ file.
 
-## 1.4 Configuration
+## Configuration
 
 The configuration is NADEEF is based on the configuration file +nadeef.conf+. A sample of configuration file is shown below
 
 '''json
+
 {
     "database" : {
         "url" : "localhost/unittest",
@@ -61,6 +62,7 @@ The configuration is NADEEF is based on the configuration file +nadeef.conf+. A 
         "cfd" : "qa.qcri.nadeef.ruleext.CFDRuleBuilder"
     }
 }
+
 '''
 
 The configuration file tells the following information of your NADEEF system.
