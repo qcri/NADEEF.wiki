@@ -160,12 +160,12 @@ A sample of CleanPlan is described as below
 In this CleanPlan there are the following two attributes 
 
 * source: Where is the data to be cleaned.
-+ type: the type of the source, it could be a database(Postgres SQL) or a CSV file(csv).
-+ url: the url of the database
-+ username: the user name of the database
-+ password: the password of the user name
+    + type: the type of the source, it could be a database(Postgres SQL) or a CSV file(csv).
+    + url: the url of the database
+    + username: the user name of the database
+    + password: the password of the user name
 * rule: Which rule is going to be used.
-+ type: the type of the rule. It can be an user defined rule (UDR) or abstract rule, e.g. (FD, CFD).
+    + type: the type of the rule. It can be an user defined rule (UDR) or abstract rule, e.g. (FD, CFD).
 
 ### Load, Detect, Repair, and Run
 
@@ -266,4 +266,164 @@ The audit table shows which cell and what data has been changed. An example can 
   5 | 611 |    7432 | csv_hospital | city      | 'LOS ANGELES' | 'HOLLYWOOD' | 2013-06-13 16:53:44.277998
   6 | 619 |    7440 | csv_hospital | city      | 'LOS ANGELES' | 'HOLLYWOOD' | 2013-06-13 16:53:44.277998
   7 | 609 |    7430 | csv_hospital | city      | 'LOS ANGELES' | 'HOLLYWOOD' | 2013-06-13 16:53:44.277998
+```
+
+## Write User Defined Rule
+
+### Detect and Repair
+
+The core of NADEEF is rule driven. Following the NADEEF rule interface user is able to write any User defined rule (UDF) in Java and give to NADEEF to run. The most important interfaces of NADEEF rule are +detect+ and +repair+. 
+
++Detect+ is the place where user defines what is a violation in the context of the source data. The signature of the detect function is defined as
+```java
+    /**
+     * Detect interface.
+     * @param tuples input tuple.
+     * @return Violation set.
+     */
+    public abstract Collection<Violation> detect(E tuples);
+```
+The input of the detect is a generic type +E+, it could be one tuple, pair tuple, or many tuples (a table). The output of the +detect+ is a collection of Violations. Given a simple rule of
+
+_A tuple, which has Country code (CC) of 31, should have the country name of either Netherlands or Holland_  
+
+can be rewritten in the +detect+ method as 
+
+```java
+    @Override
+    public Collection<Violation> detect(Tuple tuple) {
+        List<Violation> result = Lists.newArrayList();
+        if (tuple.getCell("CC").getValue().equals("31") &&
+            (
+                !tuple.getCell("country").getValue().equals("Netherlands") ||
+                !tuple.getCell("country").getValue().equals("Holland"))
+            )
+        {
+            Violation violation = new Violation(ruleName);
+            violation.addCell(tuple.getCell("cc"));
+            violation.addCell(tuple.getCell("country"));
+            result.add(violation);
+        }
+        return result;
+    }
+```
+
+The +repair+ function is to specify possible ways to resolve a given violation. Its interface is as follows:
+```java
+    /**
+     * Repair.
+     * @param violation violation input.
+     * @return a candidate fix.
+     */
+    public abstract Collection<Fix> repair(Violation violation);
+```
+
+The input is a Violation and the output is a Collection of Fixes. For the same example above user can write the following +repair+ method to fix tuples which has country code '31' but do not have country value 'Holland'.
+
+```java
+    @Override
+    public Collection<Fix> repair(Violation violation) {
+        Fix.Builder builder = new Fix.Builder();
+        Cell countryCell = violation.getCell("myTable", "country");
+        Fix fix = builder.left(countryCell).right("Netherlands").build();
+        return Lists.newArrayList(fix);
+    }
+```
+
+### VerticalScope, HorizontalScope, Block, and Iterator
+
+In addition to +detect+ and +repair+ functions there are 4 extra optional interfaces user can override for optimization purpose. Why? Imaging that you have a file of 100k rows and you would like to do pairwise detection. Without any optimization the result pair number would be a simple N^2 which ends up 10 billions pairs to work on and it probably will take days to finish on the current commodity hardware. 
+
+
+* VerticalScope : VerticalScope is to let user do scoping on columns. So choosing the columns which will be needed for the +detect+ to reduce the memory footprint during execution. The signature of VerticalScope is like
+```java
+    /**
+     * Vertical scope.
+     * @param table input tables.
+     * @return scoped tables.
+     */
+    public abstract Collection<Table> verticalScope(Collection<Table> table);
+```
+
+* HorizontalScope : HorizontalScope is to let user do scoping on rows. So choosing the rows which is relevant to the +detect+ and reduce the total number of pairs generated. The signature of HorizontalScope is like
+```java
+    /**
+     * Horizontal scope operator.
+     * @param table input tables.
+     * @return scoped tables.
+     */
+    public abstract Collection<Table> horizontalScope(Collection<Table> table);
+```
+
+* Block : Block is to let user group a table on columns. For example, given a table with country code information user may want to write +Block+ function to return a collection of tables based on the same country code value. In that case the total tuple pair number is reduced. 
+```java
+    /**
+     * Block operator.
+     * @param table input tuple.
+     * @return a generator of tuple collection.
+     */
+    public abstract Collection<Table> block(Collection<Table> table);
+```
+
+* Iterator : Iterator is to let user write how to generate a tuple, a pair of tuples, or a collection of tuples to serve the detection. The output of the iterator will be sent to the +detect+ function and the signature of Iterator is
+```java
+    /**
+     * Iterator.
+     * @param tables a collection of tables.
+     * @param iteratorOutputStream Iterator output object.
+     */
+    public abstract void iterator(
+        Collection<Table> tables,
+        IteratorStream<E> iteratorOutputStream
+    );
+```
+User needs to output the tuples via iteratorOutputStream instead of returning from the function. The reason is that the output of iterator could be huge and it may run out-of-memory if we generate the pairs first (thinking about the N^2 case above). To deal with this concern NADEEF has a streaming implementation which provides kind of producer-consumer pattern to let detect consume the tuple pairs while generating them.
+
+### How to load UDF rule?
+
+Once user completes coding the rule the next step is to compile and put it in the CleanPlan. To compile the rule user needs to put +NADEEF+ class files in the Java classpath as the following example:
+
+```
+javac MyRule.java -classpath out/nadeef.jar
+```
+
+Here the +nadeef.jar+ file is the file which is generated after a full build.
+
+Afterwards user can put the full class name as the rule value in the CleanPlan so that NADEEF is able to load it. Make sure that the class can be found in the JAVA classpath. An example can be like this
+```json
+{
+    "source" : {
+        "url" : "localhost/unittest",
+        "username" : "tester",
+        "password" : "tester",
+        "type" : "postgres"
+    },
+    "rule" : [
+        {
+            "name" : "myRule",
+			"type" : "udf",
+            "table" : ["location"],
+            "target" : ["location_copy"],
+            "value" : ["qa.qcri.nadeef.test.udf.MyRule1"],
+        }
+    ]
+}
+```
+
+### Pipelines, The Whole Picture
+
+NADEEF has a very flexible pipeline framework. A pipeline is data workflow which consists of several operators and data is flowing from one operator to the other. User is able to add / remove / design new operator and pipeline based on existing ones. NADEEF has currently 3 pipelines implemented. They are
+* Detect pipeline. Detect pipeline feeds the +detect+ function with source data and exports the violations into the violation table. The detect pipeline is designed as
+```
+Source Deserializer -> Scope -> Block -> Iterator -> Detect -> ViolationExport
+```
+
+* Repair pipeline. Repair pipeline repairs the source data using the +repair+ function of the rule. The repair pipeline is designed as
+```
+Violation Import -> Repair -> FixExport
+```
+
+* Updater pipeline. Updater pipeline fetches all the candidate fixes from repair and choose which cell eventually will be updated. The update pipeline is designed as
+```
+FixImport -> EquivalentClass -> Updater
 ```
