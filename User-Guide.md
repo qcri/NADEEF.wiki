@@ -1,13 +1,9 @@
-h2. 1. Setup
+## Setup
 
-h3. 1.1 Where to get the latest release?
-
-[[Download]]
-
-h3. 1.2 Code structure
+### Code structure
 
 The NADEEF release has the code structure described as below:
-<pre>
+'''
 - .                     - NADEEF root directory
 |- console              - source code for the NADEEF console
 |- core                 - source code for the NADEEF core
@@ -23,19 +19,18 @@ The NADEEF release has the code structure described as below:
 |- nadeef.bat           - start script for windows
 |- nadeef.sh            - start script for mac and *nix
 |- nadeef.conf          - NADEEF configuration file
+'''
 
-</pre>
+## 1.3 Build NADEEF from scratch
 
-h3. 1.3 Build NADEEF from scratch
-
-h4. Prerequisite
+### Prerequisite
 
 To be able to run and compile NADEEF user needs to have the following software installed.
 * "JDK 1.7+":http://www.oracle.com/technetwork/java/javase/downloads/index.html
 * "Apache Ant 1.8.2+":http://ant.apache.org/
 * "Postgres SQL 9.2+":http://www.postgresql.org/download/
 
-h4. Compile
+### Compile
 
 The build script is in the root folder named +build.xml+, to do a full compile user can use the command
 <pre>
@@ -44,11 +39,11 @@ ant all
 
 There are also other commands available and user can find the details in the +build.xml+ file.
 
-h3. 1.4 Configuration
+## 1.4 Configuration
 
 The configuration is NADEEF is based on the configuration file +nadeef.conf+. A sample of configuration file is shown below
 
-<pre><code class="json">
+'''json
 {
     "database" : {
         "url" : "localhost/unittest",
@@ -66,7 +61,7 @@ The configuration is NADEEF is based on the configuration file +nadeef.conf+. A 
         "cfd" : "qa.qcri.nadeef.ruleext.CFDRuleBuilder"
     }
 }
-</code></pre> 
+'''
 
 The configuration file tells the following information of your NADEEF system.
 * database: The place where NADEEF metadata is stored (e.g. violation).
