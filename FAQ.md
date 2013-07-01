@@ -1,4 +1,4 @@
-## 1. How to write a CleanPlan of using CSV file?
+### 1. How to write a CleanPlan of using CSV file?
 A sample of CleanPlan using CSV file is like this
 ```json
 {
