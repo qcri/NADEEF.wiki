@@ -89,7 +89,7 @@ In NADEEF there is a module called FixDeicisionMaker which provides algorithm to
 }
 ```
 
-### How can I add more abstract rule support like MD, or DC?
+### 5. How can I add more abstract rule support like MD, or DC?
 Like NADEEF supports FD and CFD by default, putting more abstract rule is easy. The implementation is about translating abstract rules' text to the NADEEF Rule class. The steps to support more abstract rule is as following
 1. Creates a new Rule Builder based on the RuleBuilder class in NADEEF. An example could be as following:
 ```java
@@ -154,7 +154,7 @@ public class MyRuleBuilder extends RuleBuilder {
 }
 ```
 
-### How can I force NADEEF to re-generate and compile FD/CFD java files all the time?
+### 6. How can I force NADEEF to re-generate and compile FD/CFD java files all the time?
 By default NADEEF will generate FD/CFD Rule java files and compile it in the first time. In the later run NADEEF will check whether the FD rule stays the same, if so NADEEF will reuse the same class file from last time (if it exists). This design is to prevent redundant compiling every time when user is running the same FD.
 
 However, under certain situations like keeping changing data source user wants to re-generate the file and do the compiling all the time. It can be done by setting the alwaysCompile flag in the NADEEF conf file. An example could be like
