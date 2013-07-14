@@ -14,8 +14,8 @@ The NADEEF release has the code structure described as below:
 	    |- util             - utility code for NADEEF core
 	|- ruleext              - extension for abstract rule, currently it has FD and CFD implementation
 	|- test                 - NADEEF test code
-	|- tools                - common utility code for NADEEF
-        |- service              - Thrift service layer
+    |- tools                - common utility code for NADEEF
+    |- service              - Thrift service layer
 	|- vendors              - 3rd party libraries (e.g. JUnit, postgres JDBC driver)
 	|- out                  - output directory (also the default location of nadeef.jar)
 	|- nadeef.bat           - start script for windows
