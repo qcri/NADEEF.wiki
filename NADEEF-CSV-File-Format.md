@@ -1,11 +1,11 @@
-### NADEEF CSV Format
+#### CSV Grammar
 ```
-File -> Header <line separator> Body
-Header -> Column <comma> Column*
-Column -> columnName <space> Type
-Type -> [VARCHAR|TEXT|INT|REAL]
-Body -> Tuple <line separator> Tuple*
-Tuple -> Value <comma> Value*
+File       -> Header <line separator> Body
+Header     -> Column <comma> Column*
+Column     -> columnName <space> Type
+Type       -> [VARCHAR|TEXT|INT|REAL]
+Body       -> Tuple <line separator> Tuple*
+Tuple      -> Value <comma> Value*
 ```
 
 ### Reference
