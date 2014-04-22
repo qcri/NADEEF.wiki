@@ -9,4 +9,4 @@ Tuple      -> Value <comma> Value*
 ```
 
 ### Reference
-* (RFC 4180)<http://tools.ietf.org/html/rfc4180>
+* RFC 4180 <http://tools.ietf.org/html/rfc4180>
