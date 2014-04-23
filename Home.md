@@ -1,5 +1,1 @@
-Welcome to the NADEEF wiki!
-
-* [[User Guide]]
-* [[FAQ]]
-* [[NADEEF Dashboard Overview]]
+Welcome to the NADEEF wiki! Please click the page on the right to read all the pages.
