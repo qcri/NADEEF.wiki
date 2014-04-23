@@ -3,13 +3,14 @@
 File       -> Header <line separator> Body
 Header     -> Column <comma> Column*
 Column     -> <columnName> <space> Type
-Type       -> [VARCHAR|TEXT|INT|REAL]
+Type       -> <SQL types>
 Body       -> Tuple <line separator> Tuple*
 Tuple      -> Value <comma> Value*
 
 <line separator> is the new line char.
 <comma> is the ','
 <columnName> is a valid SQL column name.
+<SQL types> is a valid SQL type, we are using [PostgreSQL Types](http://www.postgresql.org/docs/9.1/static/datatype.html).
 ```
 
 ### Reference
