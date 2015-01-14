@@ -28,9 +28,9 @@ The NADEEF release has the code structure described as below:
 ### Prerequisite
 
 To be able to run and compile NADEEF user needs to have the following software installed.
-* "JDK 1.7+":http://www.oracle.com/technetwork/java/javase/downloads/index.html
-* "Apache Ant 1.8.2+":http://ant.apache.org/
-* "Postgres SQL 9.2+":http://www.postgresql.org/download/
+* [Java 1.8](http://www.java.com/en/download/faq/develop.xml)
+* [Apache Ant 1.8.2+](http://ant.apache.org/)
+* [Postgres SQL 9.2+](http://www.postgresql.org/download/)
 
 ### Compile
 
